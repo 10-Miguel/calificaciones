@@ -113,4 +113,47 @@ do
 
 } while (opcion != 3);
 
+/* SECCIÓN 3 
+Break y Continue**/ 
+Console.WriteLine("=== PRIMERA CALIFICACIÓN REPROBATORIA ===");
+
+for (int i = 0; i < calificaciones.Length; i++)
+{
+    if (calificaciones[i] < 60)
+    {
+        Console.WriteLine("Encontrada en posición " + (i + 1) + ": " + calificaciones[i]);
+        break;
+    }
+}
+
+Console.WriteLine("\n=== ESTUDIANTES APROBADOS ===");
+
+int contadorAprobados = 0;
+
+foreach (int nota in calificaciones)
+{
+    if (nota < 60)
+        continue;
+
+    Console.WriteLine("Aprobado: " + nota);
+    contadorAprobados++;
+}
+
+Console.WriteLine("Total aprobados: " + contadorAprobados);
+
+Console.WriteLine("\n=== FILTRO COMBINADO ===");
+
+for (int i = 0; i < calificaciones.Length; i++)
+{
+    if (calificaciones[i] < 70)
+        continue;
+
+    if (calificaciones[i] >= 95)
+    {
+        Console.WriteLine("Búsqueda detenida al encontrar: " + calificaciones[i]);
+        break;
+    }
+
+    Console.WriteLine("Calificación procesada: " + calificaciones[i]);
+}
 
