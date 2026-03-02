@@ -40,4 +40,77 @@ for (int i = 0; i < calificaciones.Length; i += 2)
     Console.WriteLine("Posición par: " + calificaciones[i]);
 }
 
+/* SECCIÓN 2 
+While y Do-While*/
+
+
+Console.WriteLine("\n=== CONTROL DE ACCESO ===");
+
+int intentos = 0;
+string clave = "sena2025";
+string entrada = "";
+
+while (entrada != clave && intentos < 3)
+{
+    Console.Write("Ingresa la clave: ");
+    entrada = Console.ReadLine();
+    intentos++;
+
+    if (entrada != clave)
+    {
+        if (intentos < 3)
+            Console.WriteLine("Clave incorrecta. Intentos restantes: " + (3 - intentos));
+        else
+            Console.WriteLine("Acceso bloqueado.");
+    }
+    else
+    {
+        Console.WriteLine("Acceso concedido.");
+    }
+}
+
+Console.WriteLine("\n=== MENÚ PRINCIPAL ===");
+
+int opcion = 0;
+
+do
+{
+    Console.WriteLine("1. Ver promedio del grupo");
+    Console.WriteLine("2. Ver calificación más alta");
+    Console.WriteLine("3. Salir");
+    Console.Write("Elige una opción: ");
+
+    opcion = int.Parse(Console.ReadLine());
+
+    switch (opcion)
+    {
+        case 1:
+            Console.WriteLine("Promedio del grupo: " + promedio);
+            break;
+
+        case 2:
+            int mayor = calificaciones[0];
+
+            foreach (int nota in calificaciones)
+            {
+                if (nota > mayor)
+                    mayor = nota;
+            }
+
+            Console.WriteLine("Calificación más alta: " + mayor);
+            break;
+
+        case 3:
+            Console.WriteLine("Hasta luego.");
+            break;
+
+        default:
+            Console.WriteLine("Opción no válida. Intenta de nuevo.");
+            break;
+    }
+
+    Console.WriteLine();
+
+} while (opcion != 3);
+
 
